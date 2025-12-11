@@ -1,6 +1,8 @@
-const os = require("node:os");
 import path from "node:path";
+
 import * as vscode from "vscode";
+
+const os = require("node:os");
 
 function charIsEscapedAtIndex(index: number, str: string): boolean {
   if (index === 0) {

@@ -2,6 +2,7 @@
 
 import { CompletionOptions } from "../index.js";
 import { getLastNPathParts, shortestRelativePaths } from "../util/index.js";
+
 import { AutocompleteSnippet } from "./ranking.js";
 
 interface AutocompleteTemplate {

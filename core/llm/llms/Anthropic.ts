@@ -35,7 +35,7 @@ class Anthropic extends BaseLLM {
   }
 
   public convertMessages(msgs: ChatMessage[]): any[] { // should be public for use within VertexAI
-    const filteredmessages = msgs.filter((m) => m.role !== "system")
+    const filteredmessages = msgs.filter((m) => m.role !== "system");
     const lastTwoUserMsgIndices = filteredmessages 
       .map((msg, index) => (msg.role === "user" ? index : -1))
       .filter((index) => index !== -1).slice(-2);
@@ -66,7 +66,7 @@ class Anthropic extends BaseLLM {
               const newpart = {
                       ...part,
                       // If multiple text parts, only add cache_control to the last one
-                      ...((addCaching && contentIdx == message.content.length - 1) ? { cache_control: { type: "ephemeral" } } : {})
+                      ...((addCaching && contentIdx === message.content.length - 1) ? { cache_control: { type: "ephemeral" } } : {})
                      };
               return newpart;
             }
@@ -136,7 +136,7 @@ class Anthropic extends BaseLLM {
     }
 
     for await (const value of streamSse(response)) {
-      if (value.type == "message_start") console.log(value);
+      if (value.type === "message_start") {console.log(value);}
       if (value.delta?.text) {
         yield { role: "assistant", content: value.delta.text };
       }

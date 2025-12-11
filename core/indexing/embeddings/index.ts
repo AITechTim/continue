@@ -1,6 +1,6 @@
 import { EmbeddingsProviderName } from "../../index.js";
+
 import BaseEmbeddingsProvider from "./BaseEmbeddingsProvider.js";
-import SageMakerEmbeddingsProvider from "./SageMakerEmbeddingsProvider.js";
 import BedrockEmbeddingsProvider from "./BedrockEmbeddingsProvider.js";
 import CohereEmbeddingsProvider from "./CohereEmbeddingsProvider.js";
 import ContinueProxyEmbeddingsProvider from "./ContinueProxyEmbeddingsProvider.js";
@@ -9,14 +9,15 @@ import FreeTrialEmbeddingsProvider from "./FreeTrialEmbeddingsProvider.js";
 import GeminiEmbeddingsProvider from "./GeminiEmbeddingsProvider.js";
 import HuggingFaceTEIEmbeddingsProvider from "./HuggingFaceTEIEmbeddingsProvider.js";
 import MistralEmbeddingsProvider from "./MistralEmbeddingsProvider.js";
+import NebiusEmbeddingsProvider from "./NebiusEmbeddingsProvider.js";
+import NvidiaEmbeddingsProvider from "./NvidiaEmbeddingsProvider.js";
 import OllamaEmbeddingsProvider from "./OllamaEmbeddingsProvider.js";
 import OpenAIEmbeddingsProvider from "./OpenAIEmbeddingsProvider.js";
+import SageMakerEmbeddingsProvider from "./SageMakerEmbeddingsProvider.js";
 import TransformersJsEmbeddingsProvider from "./TransformersJsEmbeddingsProvider.js";
-import NvidiaEmbeddingsProvider from "./NvidiaEmbeddingsProvider.js";
-import VoyageEmbeddingsProvider from "./VoyageEmbeddingsProvider.js";
 import VertexEmbeddingsProvider from "./VertexEmbeddingsProvider.js";
+import VoyageEmbeddingsProvider from "./VoyageEmbeddingsProvider.js";
 import WatsonxEmbeddingsProvider from "./WatsonxEmbeddingsProvider.js";
-import NebiusEmbeddingsProvider from "./NebiusEmbeddingsProvider.js";
 
 type EmbeddingsProviderConstructor = new (
   ...args: any[]

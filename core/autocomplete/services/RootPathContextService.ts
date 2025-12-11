@@ -1,10 +1,13 @@
 import { createHash } from "crypto";
+
 import { LRUCache } from "lru-cache";
 import Parser from "web-tree-sitter";
+
 import { IDE } from "../..";
 import { getQueryForFile, TSQueryType } from "../../util/treeSitter";
 import { AstPath } from "../ast";
 import { AutocompleteSnippet } from "../ranking";
+
 import { ImportDefinitionsService } from "./ImportDefinitionsService";
 
 export class RootPathContextService {

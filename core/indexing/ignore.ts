@@ -1,7 +1,8 @@
-import ignore from "ignore";
-import path from "path";
-import os from "os";
 import fs from "fs";
+import os from "os";
+import path from "path";
+
+import ignore from "ignore";
 
 export const DEFAULT_IGNORE_FILETYPES = [
   "*.DS_Store",

@@ -1,21 +1,23 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import { IDE } from "core";
+import { ConfigHandler } from "core/config/ConfigHandler";
+import { getModelByRole } from "core/config/util";
 import { walkDir } from "core/indexing/walkDir";
+import { logDevData } from "core/util/devdata";
 import { Telemetry } from "core/util/posthog";
+import MiniSearch from "minisearch";
 import * as vscode from "vscode";
+
 import { VerticalDiffManager } from "../diff/vertical/manager";
 import { VsCodeWebviewProtocol } from "../webviewProtocol";
+
 import { getContextProviderQuickPickVal } from "./ContextProvidersQuickPick";
 import { appendToHistory, getHistoryQuickPickVal } from "./HistoryQuickPick";
 import { getModelQuickPickVal } from "./ModelSelectionQuickPick";
 
 // @ts-ignore - error finding typings
-import { ConfigHandler } from "core/config/ConfigHandler";
 // @ts-ignore
-import { getModelByRole } from "core/config/util";
 // @ts-ignore
-import MiniSearch from "minisearch";
-import { logDevData } from "core/util/devdata";
 
 /**
  * Used to track what action to take after a user interacts

@@ -1,7 +1,10 @@
+import path from "path";
+
+import Handlebars from "handlebars";
 import ignore from "ignore";
 import OpenAI from "openai";
-import path from "path";
 import { v4 as uuidv4 } from "uuid";
+
 import { RangeInFileWithContents } from "../commands/util.js";
 import { ConfigHandler } from "../config/ConfigHandler.js";
 import { TRIAL_FIM_MODEL } from "../config/onboarding.js";
@@ -20,6 +23,7 @@ import {
   COUNT_COMPLETION_REJECTED_AFTER,
   DEFAULT_AUTOCOMPLETE_OPTS,
 } from "../util/parameters.js";
+import { getConfigJsonPath } from "../util/paths.js";
 import { Telemetry } from "../util/posthog.js";
 import { getRangeInString } from "../util/ranges.js";
 
@@ -33,7 +37,10 @@ import { AutocompleteLanguageInfo } from "./languages.js";
 import { postprocessCompletion } from "./postprocessing.js";
 import { AutocompleteSnippet } from "./ranking.js";
 import { RecentlyEditedRange } from "./recentlyEdited.js";
+import { BracketMatchingService } from "./services/BracketMatchingService.js";
+import { ImportDefinitionsService } from "./services/ImportDefinitionsService.js";
 import { RootPathContextService } from "./services/RootPathContextService.js";
+import { stopAtStopTokens } from "./streamTransforms/charStream.js";
 import {
   avoidPathLineAndEmptyComments,
   skipPrefixes,
@@ -45,11 +52,6 @@ import {
 import { getTemplateForModel } from "./templates.js";
 import { GeneratorReuseManager } from "./util.js";
 // @prettier-ignore
-import Handlebars from "handlebars";
-import { getConfigJsonPath } from "../util/paths.js";
-import { BracketMatchingService } from "./services/BracketMatchingService.js";
-import { ImportDefinitionsService } from "./services/ImportDefinitionsService.js";
-import { stopAtStopTokens } from "./streamTransforms/charStream.js";
 
 export interface AutocompleteInput {
   completionId: string;

@@ -1,4 +1,5 @@
 import { IDE, Location } from "../index.js";
+
 import { LANGUAGES } from "./languages.js";
 import { getSymbolsForSnippet } from "./ranking.js";
 

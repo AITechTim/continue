@@ -4,8 +4,10 @@ import { streamDiffLines } from "core/edit/streamDiffLines";
 import { pruneLinesFromBottom, pruneLinesFromTop } from "core/llm/countTokens";
 import { getMarkdownLanguageTagForFile } from "core/util";
 import * as vscode from "vscode";
+
 import EditDecorationManager from "../../quickEdit/EditDecorationManager";
 import { VsCodeWebviewProtocol } from "../../webviewProtocol";
+
 import { VerticalDiffHandler, VerticalDiffHandlerOptions } from "./handler";
 
 export interface VerticalDiffCodeLens {
@@ -317,13 +319,13 @@ export class VerticalDiffManager {
         // Previous diff was a quickEdit
         // Check if user has highlighted a range
         let rangeBool =
-          startLine != endLine ||
-          editor.selection.start.character != editor.selection.end.character;
+          startLine !== endLine ||
+          editor.selection.start.character !== editor.selection.end.character;
 
         // Check if the range is different from the previous range
         let newRangeBool =
-          startLine != existingHandler.range.start.line ||
-          endLine != existingHandler.range.end.line;
+          startLine !== existingHandler.range.start.line ||
+          endLine !== existingHandler.range.end.line;
 
         if (!rangeBool || !newRangeBool) {
           // User did not highlight a new range -> use start/end from the previous quickEdit

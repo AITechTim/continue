@@ -1,11 +1,11 @@
 import { RangeInFileWithContents } from "../commands/util.js";
 import { TabAutocompleteOptions } from "../index.js";
-
 import {
   countTokens,
   pruneLinesFromBottom,
   pruneLinesFromTop,
 } from "../llm/countTokens.js";
+
 import { AstPath, getAst, getTreePathAtCursor } from "./ast.js";
 import {
   AutocompleteLanguageInfo,

@@ -1,8 +1,8 @@
+import { TEST_CASES } from "./testCases";
 import {
   AutocompleteFileringTestInput,
   testAutocompleteFiltering,
 } from "./util";
-import { TEST_CASES } from "./testCases";
 
 const filterTestCases = (tests: AutocompleteFileringTestInput[]) => {
   if (tests.some((test) => test.options?.only)) {

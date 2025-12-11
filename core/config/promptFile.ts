@@ -1,11 +1,14 @@
-import Handlebars from "handlebars";
 import path from "path";
+
+import Handlebars from "handlebars";
 import * as YAML from "yaml";
-import type { IDE, SlashCommand } from "..";
+
 import { walkDir } from "../indexing/walkDir";
 import { stripImages } from "../llm/images";
 import { renderTemplatedString } from "../promptFiles/renderTemplatedString";
 import { getBasename } from "../util/index";
+
+import type { IDE, SlashCommand } from "..";
 
 export const DEFAULT_PROMPTS_FOLDER = ".prompts";
 

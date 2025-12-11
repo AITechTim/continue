@@ -1,5 +1,7 @@
 import path from "path";
+
 import { IDE } from "..";
+
 import { DEFAULT_PROMPTS_FOLDER } from "./";
 
 const DEFAULT_PROMPT_FILE = `# This is an example ".prompt" file

@@ -1,6 +1,7 @@
 import { Chunk } from "../../../index.js";
 import { requestFilesFromRepoMap } from "../repoMapRequest.js";
 import { deduplicateChunks } from "../util.js";
+
 import BaseRetrievalPipeline from "./BaseRetrievalPipeline.js";
 
 export default class NoRerankerRetrievalPipeline extends BaseRetrievalPipeline {

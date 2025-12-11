@@ -1,3 +1,5 @@
+import { ProfileDescription } from "../config/ConfigHandler";
+
 import type {
   BrowserSerializedContinueConfig,
   ChatMessage,
@@ -16,7 +18,6 @@ import type {
   SiteIndexingConfig,
 } from "../";
 import type { AutocompleteInput } from "../autocomplete/completionProvider";
-import { ProfileDescription } from "../config/ConfigHandler";
 
 export type ProtocolGeneratorType<T> = AsyncGenerator<{
   done?: boolean;
